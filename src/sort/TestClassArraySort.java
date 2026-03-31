@@ -41,8 +41,9 @@ public class TestClassArraySort {
 
 	private static void dispArr(Student[] studArr) {
 		for (Student student : studArr) {
-			System.out.println(student);
+			System.out.print(student + " ");
 		}
+		System.out.println();
 	}
 
 }

@@ -22,40 +22,38 @@ public class TestArrayListSort {
 
 			@Override
 			public int compare(Integer a, Integer b) {
-				return a-b;
+				return a - b;
 			}
 		};
-		
+
 		Comparator<Integer> compDesc = new Comparator<Integer>() {
 
 			@Override
 			public int compare(Integer a, Integer b) {
-				return b-a;
+				return b - a;
 			}
 		};
+		disp_list(list);
+
 		// 오름차순
 		Collections.sort(list, compAsc);
-		System.out.println(list);
-		line();
+		disp_list(list);
 
 		// 내림차순
 		Collections.sort(list, compDesc);
-		System.out.println(list);
-		line();
-
-		// 오름차순 정렬
-		disp_list(list); // Arraylist의 요소뽑기
+		disp_list(list);
 		line();
 
 		// 내림차순 정렬
-		
+
 		// 문자열 배열
 		ArrayList<String> names = new ArrayList<>();
 		names.add("이순신");
-		names.add("홍길동");
-		names.add("춘시기");
-		names.add("매튜롱해리슨");
-		
+		names.add("김유신");
+		names.add("강감찬");
+		names.add("을지문덕");
+		names.add("권율");
+
 		disp_name(names);
 		// Asc
 		Collections.sort(names, new Comparator<String>() {
@@ -64,10 +62,10 @@ public class TestArrayListSort {
 			public int compare(String a, String b) {
 				return a.compareTo(b);
 			}
-			
+
 		});
 		disp_name(names);
-		
+
 		// Desc
 		Collections.sort(names, new Comparator<String>() {
 
@@ -75,59 +73,30 @@ public class TestArrayListSort {
 			public int compare(String a, String b) {
 				return b.compareTo(a);
 			}
-			
+
 		});
 		disp_name(names);
 
 	}
 
 	private static void disp_name(ArrayList<String> names) {
-		for (String names1 : names) {
-			System.out.print(names1 + " ");
+		for (String name : names) {
+			System.out.print(name + ",");
 		}
 		System.out.println();
 
-		
 	}
 
 	private static void line() {
 		System.out.println("---------------------------");
-	} 
+	}
 
 	private static void disp_list(ArrayList<Integer> list) {
 
 		for (Integer num : list) {
-			System.out.print(num + " ");
+			System.out.print(num + ", ");
 		}
 		System.out.println();
 	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
 
 }

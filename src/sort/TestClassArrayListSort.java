@@ -42,9 +42,9 @@ public class TestClassArrayListSort {
 		);
 		dispList(mList);
 		line();
-		
+
 		Comparator<Member> compAsc = new Comparator<Member>() {
-			
+
 			@Override
 			public int compare(Member a, Member b) {
 				return a.getNum() - b.getNum();
@@ -54,7 +54,7 @@ public class TestClassArrayListSort {
 		Collections.sort(mList, compAsc);
 		dispList(mList);
 		line();
-		
+
 		Collections.sort(mList, new Comparator<Member>() {
 
 			@Override
@@ -64,8 +64,8 @@ public class TestClassArrayListSort {
 		});
 		dispList(mList);
 		line();
-		
-		Collections.sort( mList, (a, b) -> b.getNum() - a.getNum());
+
+		Collections.sort(mList, (a, b) -> b.getNum() - a.getNum());
 		dispList(mList);
 		line();
 
@@ -73,12 +73,12 @@ public class TestClassArrayListSort {
 
 	private static void line() {
 		System.out.println("===========================================");
-		
+
 	}
 
 	private static void dispList(List<Member> mList) {
 		for (Member member : mList) {
-			System.out.println( member + " " );
+			System.out.print(member.getNum() + " ");
 		}
 		System.out.println();
 	}
