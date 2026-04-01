@@ -1,7 +1,9 @@
 package cafe;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 //카페 주문 정산 프로그램
@@ -122,9 +124,17 @@ class CafeVo {
 
 	@Override
 	public String toString() {
-		return "CafeVo [num=" + num + ", name=" + name + ", menuCode=" + menuCode + ", amount=" + amount + ", price="
-				+ price + ", packed=" + packed + ", menuName=" + menuName + ", ordKum=" + ordKum + ", packMoney="
-				+ packMoney + ", packedName=" + packedName + "]\n";
+		return "결과\n번호: " + num 
+				+ "\n이름: " + name 
+				+ "\n메뉴코드: " + menuCode 
+				+ "\n수량: " + amount 
+				+ "\n가격: "	+ price 
+				+ "\n포장여부: " + packed 
+				+ "\n메뉴이름: " + menuName 
+				+ "\n주문금액: " + ordKum 
+				+ "\n포장금액: " + packMoney 
+				+ "\n매장/포장: " + packedName 
+				+ "\n";
 	}
 }
 
@@ -185,6 +195,12 @@ class CafeOrder implements Ipo {
 			case 'T': vo.setMenuName("차"); break; 
 			case 'D': vo.setMenuName("디저트"); break; 
 			}
+			Map<Character, String> map = new HashMap<>();
+			map.put('A', "아메리카노");
+			map.put('L', "라떼");
+			map.put('T', "차");
+			map.put('D', "디저트");
+			
 			
 			//포장상태 = Y:포장, N:매장
 			switch(vo.getPacked()) {
@@ -197,9 +213,27 @@ class CafeOrder implements Ipo {
 
 	@Override
 	public void output() {
+		String header = "주문번호 고객명 메뉴명   주문금액   포장비   최종금액   포장상태";
+		System.out.println(header);
 		
+		String format = "%-5s   %s %s   %.2f   %.2f   %.2f   %s";
 		
-		System.out.println(cafeList);
+		for (CafeVo v : cafeList) {
+			String num = v.getNum();
+			String name = v.getName();
+			String menuName = v.getMenuName();
+			double ordKum = v.getOrdKum();
+			double packMoney = v.getPackMoney();
+			double kum = v.getKum();
+			String packName = v.getPackedName();
+
+			
+			
+			System.out.printf(format, num, name,menuName,ordKum,packMoney,kum,packName);
+			System.out.println();
+//			System.out.println(cafeVo);
+		}
+		
 	}
 
 }
